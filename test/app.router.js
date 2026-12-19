@@ -987,7 +987,7 @@ describe('app.router', function () {
       var router = new express.Router()
 
       router.use(function createError(req, res, next) {
-        return Promise.reject()
+        return Promise.reject(new Error('Rejected promise'))
       })
 
       router.use(function sawError(err, req, res, next) {
@@ -1050,7 +1050,7 @@ describe('app.router', function () {
         var router = new express.Router()
 
         router.use(function createError(req, res, next) {
-          return Promise.reject()
+          return Promise.reject(new Error('Rejected promise'))
         })
 
         router.use(function handleError(err, req, res, next) {
