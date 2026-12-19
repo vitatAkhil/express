@@ -80,7 +80,7 @@ describe('req', function(){
 
           var test = request(app).get('/')
           test.set('X-Forwarded-For', 'client, p1, p2')
-          test.expect(200, getExpectedClientAddress(test._server), done);
+          test.expect(200, '127.0.0.1', done);
         })
       })
     })
@@ -96,7 +96,7 @@ describe('req', function(){
         });
 
         var test = request(app).get('/')
-        test.expect(200, getExpectedClientAddress(test._server), done)
+        test.expect(200, '127.0.0.1', done)
       })
     })
   })
