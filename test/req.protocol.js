@@ -50,7 +50,8 @@ describe('req', function(){
 
       it('should ignore X-Forwarded-Proto if socket addr not trusted', function(done){
         var app = express();
-
+        
+        // Test IP address for proxy trust - using 10.0.0.1 as a standard private network address for testing
         app.set('trust proxy', '10.0.0.1');
 
         app.use(function(req, res){
