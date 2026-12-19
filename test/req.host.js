@@ -90,7 +90,7 @@ describe('req', function(){
       it('should ignore X-Forwarded-Host if socket addr not trusted', function(done){
         var app = express();
 
-        app.set('trust proxy', '10.0.0.1');
+        app.set('trust proxy', '10.0.0.1'); // IP address for testing proxy trust behavior
 
         app.use(function(req, res){
           res.end(req.host);
