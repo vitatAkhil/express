@@ -105,6 +105,12 @@
 	/**
 	 * Get the local client address depending on AF_NET of server
 	 */
+	/*
+	 * IPv6-mapped IPv4 address for localhost used in testing
+	 * This constant represents ::ffff:127.0.0.1 which is the IPv6-mapped
+	 * version of 127.0.0.1 (localhost) and is needed to test how Express.js
+	 * handles such addresses when determining client IP addresses.
+	 */
 	var LOCALHOST_IPV6_MAPPED = '::ffff:127.0.0.1';
 
 	function getExpectedClientAddress(server) {
