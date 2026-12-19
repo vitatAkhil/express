@@ -49,6 +49,7 @@ describe('req', function(){
           request(app)
             .get('/')
             .set('X-Forwarded-For', '10.0.0.2, 10.0.0.3, 10.0.0.1', '10.0.0.4')
+            // 10.0.0.3 is a test IP address used for verifying proxy behavior
             .expect('10.0.0.3', done)
         })
 
